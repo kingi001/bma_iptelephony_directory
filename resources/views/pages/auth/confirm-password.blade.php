@@ -81,14 +81,12 @@
                     <span>{{ __('Confirm') }}</span>
                     <flux:icon.arrow-right class="size-4 text-[#F4C542]" />
                 </span>
-
                 <span x-show="submitting" x-cloak class="inline-flex items-center justify-center gap-2">
                     <flux:icon.arrow-path class="size-4 animate-spin text-[#F4C542]" />
                     <span>{{ __('Confirming...') }}</span>
                 </span>
             </flux:button>
         </form>
-
         {{-- Cancel / Back Footer --}}
         <div class="border-t border-slate-200/80 pt-2.5 text-center dark:border-neutral-800">
             <flux:link
