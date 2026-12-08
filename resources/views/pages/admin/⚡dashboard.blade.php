@@ -49,39 +49,59 @@ new #[Layout('layouts.app')] class extends Component {
             <div class="h-1 w-full rounded-t-xl bg-gradient-to-r from-[#073B65] via-[#019ed5] to-[#F4C542]"></div>
 
             <div class="flex flex-col justify-between gap-4 px-5 py-4 xl:flex-row xl:items-center">
-                {{-- Left: Title & Context --}}
-                <div class="min-w-0">
+                {{-- Left: Logo + Title & Context --}}
+                <div class="flex min-w-0 items-center gap-3.5">
                     <div
-                        class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#075985]">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#F4C542]"></span>
-                        Bandari Maritime Academy · VoIP Operations
+                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50/80 p-1.5 shadow-2xs sm:h-13 sm:w-13">
+                        <img src="{{ asset('images/BMA_Logo.png') }}" alt="Bandari Maritime Academy Logo"
+                            class="h-full w-full object-contain" />
                     </div>
-                    <h1 class="mt-0.5 text-lg font-extrabold tracking-tight text-[#073B65] sm:text-xl">
-                        Telephony Directory Dashboard
-                    </h1>
-                    <p class="mt-0.5 text-xs text-slate-500">
-                        Overview of institutional extensions, department coverage, and assigned personnel.
-                    </p>
+
+                    <div class="min-w-0">
+                        <div
+                            class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#075985]">
+                            <span class="h-1.5 w-1.5 rounded-full bg-[#F4C542]"></span>
+                            Bandari Maritime Academy · VoIP Operations
+                        </div>
+                        <h1 class="mt-0.5 text-lg font-extrabold tracking-tight text-[#073B65] sm:text-xl">
+                            Telephony Directory Dashboard
+                        </h1>
+                        <p class="mt-0.5 text-xs text-slate-500">
+                            Overview of institutional extensions, department coverage, and assigned personnel.
+                        </p>
+                    </div>
                 </div>
 
                 {{-- Right: Single-Row Action Bar (Settings immediately after Public Portal) --}}
-                <div class="flex flex-wrap items-center gap-2 sm:flex-nowrap shrink-0">
+                <div class="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap">
                     <a href="{{ route('admin.extensions') }}" wire:navigate
                         class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#073B65] px-3 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-[#075985] focus:outline-none focus:ring-2 focus:ring-[#073B65]/40">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#F4C542]" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 5h6m-6 4h4" />
                         </svg>
                         <span>Manage Extensions</span>
                     </a>
 
                     <a href="{{ route('admin.departments') }}" wire:navigate
-                        class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#073B65] shadow-2xs transition hover:border-[#073B65] hover:bg-sky-50/70 focus:outline-none focus:ring-2 focus:ring-[#019ed5]/40">
+                        class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-2 text-xs font-bold shadow-2xs transition focus:outline-none focus:ring-2 focus:ring-[#019ed5]/40 {{ request()->routeIs('admin.departments*') ? 'border-[#073B65] bg-sky-50 text-[#073B65]' : 'border-slate-200 bg-white text-[#073B65] hover:border-[#073B65] hover:bg-sky-50/70' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0 text-[#019ed5]" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
                         <span>Departments</span>
                     </a>
 
                     <a href="{{ route('admin.staff') }}" wire:navigate
-                        class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#073B65] shadow-2xs transition hover:border-[#073B65] hover:bg-sky-50/70 focus:outline-none focus:ring-2 focus:ring-[#019ed5]/40">
+                        class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-2 text-xs font-bold shadow-2xs transition focus:outline-none focus:ring-2 focus:ring-[#019ed5]/40 {{ request()->routeIs('admin.staff*') ? 'border-[#073B65] bg-sky-50 text-[#073B65]' : 'border-slate-200 bg-white text-[#073B65] hover:border-[#073B65] hover:bg-sky-50/70' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0 text-[#019ed5]" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
                         <span>Staff</span>
                     </a>
 
