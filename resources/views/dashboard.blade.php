@@ -56,11 +56,9 @@
                 <h2 class="mt-4 text-xl font-extrabold tracking-tight text-[#073B65] sm:text-2xl">
                     {{ __('Welcome Back') }}
                 </h2>
-
                 <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-slate-600 sm:text-sm">
                     {{ __('Your workspace is ready. Continue to the administrative dashboard to manage telephone extensions, departments, and staff directory assignments.') }}
                 </p>
-
                 <!-- Primary CTA -->
                 <div class="mt-6">
                     <a href="{{ route('admin.dashboard') }}" wire:navigate
@@ -71,7 +69,6 @@
                         </svg>
                     </a>
                 </div>
-
                 <!-- Directory Quick Links -->
                 <div class="mt-5 flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-4 text-xs">
                     @if (Route::has('admin.extensions'))
@@ -80,14 +77,12 @@
                             {{ __('Extensions') }}
                         </a>
                     @endif
-
                     @if (Route::has('admin.departments'))
                         <a href="{{ route('admin.departments') }}" wire:navigate
                             class="rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 font-bold text-[#073B65] transition hover:border-[#019ed5] hover:bg-sky-50">
                             {{ __('Departments') }}
                         </a>
                     @endif
-
                     @if (Route::has('admin.staff'))
                         <a href="{{ route('admin.staff') }}" wire:navigate
                             class="rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 font-bold text-[#073B65] transition hover:border-[#019ed5] hover:bg-sky-50">

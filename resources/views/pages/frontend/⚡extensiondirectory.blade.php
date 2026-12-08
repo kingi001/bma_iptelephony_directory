@@ -204,7 +204,6 @@ class extends Component
         Department Filter Panel --}}
         <div class="relative overflow-hidden rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
             <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#073B65] via-[#019ed5] to-[#F4C542]"></div>
-
             <div class="space-y-4">
                 <div class="flex flex-col gap-3 sm:flex-row">
                     <div class="relative flex-1">

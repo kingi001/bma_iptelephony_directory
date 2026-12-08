@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::livewire('/', 'pages::frontend.extensiondirectory')->name('directory.index');
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth','verified'])->group(function () {
 
     Route::view('dashboard', 'dashboard')->name('dashboard');
 
