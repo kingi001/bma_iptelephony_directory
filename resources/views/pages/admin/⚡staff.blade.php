@@ -189,42 +189,64 @@ new #[Layout('layouts.app')] class extends Component {
 <div>
     <div class="mx-auto max-w-6xl space-y-4 px-4 py-5 sm:px-8 lg:px-10">
         {{-- Header & Primary Action --}}
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white px-4 py-3.5 shadow-2xs">
-            <div>
-                <h1 class="text-base font-extrabold tracking-wide text-[#073B65] sm:text-lg">
-                    Manage Staff &amp; Extensions
-                </h1>
-                <p class="text-xs text-slate-500">
-                    Maintain staff designations, directory profiles, and primary or secondary extension assignments.
-                </p>
-            </div>
+        {{-- Staff Header Banner --}}
+        <div class="relative overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-2xs">
+            <div class="h-1 w-full bg-gradient-to-r from-[#073B65] via-[#019ed5] to-[#F4C542]"></div>
 
-            <button type="button" wire:click="openCreate"
-                class="inline-flex items-center gap-1.5 rounded-lg bg-[#073B65] px-3.5 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-[#075985]">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#F4C542]" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-                <span>New Staff</span>
-            </button>
+            <div class="flex flex-col justify-between gap-4 px-5 py-4 sm:flex-row sm:items-center">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#075985]">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#F4C542]"></span>
+                        Bandari Maritime Academy · Personnel Directory
+                    </div>
+                    <h1 class="mt-0.5 text-lg font-extrabold tracking-tight text-[#073B65] sm:text-xl">
+                        Staff &amp; Extension Assignments
+                    </h1>
+                    <p class="text-xs text-slate-500">
+                        Maintain staff designations, directory profiles, and primary or secondary extension assignments.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" wire:click="openCreate"
+                        class="inline-flex items-center gap-1.5 rounded-lg bg-[#073B65] px-3.5 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-[#075985]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#F4C542]" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>New Staff</span>
+                    </button>
+                    <a href="{{ route('admin.extensions') }}" wire:navigate
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#073B65] transition hover:border-[#073B65] hover:bg-sky-50">
+                        <span>Extensions</span>
+                    </a>
+                    <a href="{{ route('admin.dashboard') }}" wire:navigate
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#073B65] transition hover:border-[#073B65] hover:bg-sky-50">
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+            </div>
         </div>
 
         @if($statusMessage)
-            <div class="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800">
-                <span>{{ $statusMessage }}</span>
-                <button type="button" wire:click="$set('statusMessage', null)" class="text-emerald-700 hover:underline">
-                    Dismiss
-                </button>
-            </div>
+        <div
+            class="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800">
+            <span>{{ $statusMessage }}</span>
+            <button type="button" wire:click="$set('statusMessage', null)" class="text-emerald-700 hover:underline">
+                Dismiss
+            </button>
+        </div>
         @endif
 
         @if($errorMessage)
-            <div class="flex items-center justify-between rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-800">
-                <span>{{ $errorMessage }}</span>
-                <button type="button" wire:click="$set('errorMessage', null)" class="text-rose-700 hover:underline">
-                    Dismiss
-                </button>
-            </div>
+        <div
+            class="flex items-center justify-between rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-800">
+            <span>{{ $errorMessage }}</span>
+            <button type="button" wire:click="$set('errorMessage', null)" class="text-rose-700 hover:underline">
+                Dismiss
+            </button>
+        </div>
         @endif
 
         {{-- Search Bar --}}
@@ -239,7 +261,8 @@ new #[Layout('layouts.app')] class extends Component {
             <div class="overflow-x-auto">
                 <table class="w-full border-collapse text-left">
                     <thead>
-                        <tr class="border-b border-slate-200 bg-slate-50/90 text-[10px] font-bold uppercase tracking-wider text-[#073B65]">
+                        <tr
+                            class="border-b border-slate-200 bg-slate-50/90 text-[10px] font-bold uppercase tracking-wider text-[#073B65]">
                             <th class="py-2 px-4">Staff Member</th>
                             <th class="hidden py-2 px-4 md:table-cell">Designation</th>
                             <th class="py-2 px-4">Assigned Extensions</th>
@@ -248,166 +271,178 @@ new #[Layout('layouts.app')] class extends Component {
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-xs">
                         @forelse($staffMembers as $staff)
-                            <tr class="transition hover:bg-sky-50/40">
-                                <td class="py-2.5 px-4">
-                                    <div class="flex items-center gap-2.5">
-                                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#073B65]/10 text-[10px] font-bold text-[#073B65]">
-                                            {{ Str::upper(Str::substr($staff->name, 0, 1)) }}
-                                        </span>
-                                        <div>
-                                            <div class="font-bold text-slate-900">{{ $staff->name }}</div>
-                                            @if($staff->email)
-                                                <div class="text-[11px] text-slate-500">{{ $staff->email }}</div>
-                                            @endif
-                                        </div>
+                        <tr class="transition hover:bg-sky-50/40">
+                            <td class="py-2.5 px-4">
+                                <div class="flex items-center gap-2.5">
+                                    <span
+                                        class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#073B65]/10 text-[10px] font-bold text-[#073B65]">
+                                        {{ Str::upper(Str::substr($staff->name, 0, 1)) }}
+                                    </span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">{{ $staff->name }}</div>
+                                        @if($staff->email)
+                                        <div class="text-[11px] text-slate-500">{{ $staff->email }}</div>
+                                        @endif
                                     </div>
-                                </td>
+                                </div>
+                            </td>
 
-                                <td class="hidden py-2.5 px-4 text-slate-700 md:table-cell">
-                                    {{ $staff->job_title ?: '—' }}
-                                </td>
+                            <td class="hidden py-2.5 px-4 text-slate-700 md:table-cell">
+                                {{ $staff->job_title ?: '—' }}
+                            </td>
 
-                                <td class="py-2.5 px-4">
-                                    @if($staff->extensions->isNotEmpty())
-                                        <div class="flex flex-wrap gap-1.5">
-                                            @foreach($staff->extensions as $ext)
-                                                <span class="inline-flex items-center gap-1 rounded-md border border-[#073B65]/20 bg-[#073B65] px-2 py-0.5 font-mono text-[11px] font-bold text-white">
-                                                    {{ $ext->extension_number }}
-                                                    @if($ext->department?->code)
-                                                        <span class="text-[10px] font-normal text-sky-200">· {{ $ext->department->code }}</span>
-                                                    @endif
-                                                    @if($ext->pivot->is_primary)
-                                                        <span class="rounded bg-[#F4C542] px-1 text-[9px] font-extrabold text-[#073B65]">Primary</span>
-                                                    @endif
-                                                </span>
-                                            @endforeach
-                                        </div>
-                                    @else
-                                        <span class="text-slate-400">No extensions assigned</span>
-                                    @endif
-                                </td>
+                            <td class="py-2.5 px-4">
+                                @if($staff->extensions->isNotEmpty())
+                                <div class="flex flex-wrap gap-1.5">
+                                    @foreach($staff->extensions as $ext)
+                                    <span
+                                        class="inline-flex items-center gap-1 rounded-md border border-[#073B65]/20 bg-[#073B65] px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                                        {{ $ext->extension_number }}
+                                        @if($ext->department?->code)
+                                        <span class="text-[10px] font-normal text-sky-200">· {{ $ext->department->code
+                                            }}</span>
+                                        @endif
+                                        @if($ext->pivot->is_primary)
+                                        <span
+                                            class="rounded bg-[#F4C542] px-1 text-[9px] font-extrabold text-[#073B65]">Primary</span>
+                                        @endif
+                                    </span>
+                                    @endforeach
+                                </div>
+                                @else
+                                <span class="text-slate-400">No extensions assigned</span>
+                                @endif
+                            </td>
 
-                                <td class="py-2.5 px-4 text-right whitespace-nowrap">
-                                    <button type="button" wire:click="openEdit({{ $staff->id }})"
-                                        class="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-[#073B65] transition hover:border-[#073B65] hover:bg-[#073B65] hover:text-white">
-                                        Edit
-                                    </button>
-                                    <button type="button"
-                                        wire:click="deleteStaff({{ $staff->id }})"
-                                        wire:confirm="Remove staff record for {{ $staff->name }}?"
-                                        class="ml-1 rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 transition hover:bg-rose-600 hover:text-white">
-                                        Delete
-                                    </button>
-                                </td>
-                            </tr>
+                            <td class="py-2.5 px-4 text-right whitespace-nowrap">
+                                <button type="button" wire:click="openEdit({{ $staff->id }})"
+                                    class="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-[#073B65] transition hover:border-[#073B65] hover:bg-[#073B65] hover:text-white">
+                                    Edit
+                                </button>
+                                <button type="button" wire:click="deleteStaff({{ $staff->id }})"
+                                    wire:confirm="Remove staff record for {{ $staff->name }}?"
+                                    class="ml-1 rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 transition hover:bg-rose-600 hover:text-white">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
                         @empty
-                            <tr>
-                                <td colspan="4" class="py-8 px-4 text-center text-xs text-slate-500">
-                                    No staff members match your search.
-                                </td>
-                            </tr>
+                        <tr>
+                            <td colspan="4" class="py-8 px-4 text-center text-xs text-slate-500">
+                                No staff members match your search.
+                            </td>
+                        </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
 
             @if($staffMembers->hasPages())
-                <div class="border-t border-slate-100 px-4 py-2.5">
-                    {{ $staffMembers->links() }}
-                </div>
+            <div class="border-t border-slate-100 px-4 py-2.5">
+                {{ $staffMembers->links() }}
+            </div>
             @endif
         </div>
     </div>
 
     {{-- Create / Edit Modal --}}
     @if($showFormModal)
-        <div class="fixed inset-0 z-50 flex items-center justify-center bg-[#04233d]/60 p-4 backdrop-blur-2xs">
-            <div class="w-full max-w-lg overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-                <div class="flex items-center justify-between bg-gradient-to-r from-[#073B65] to-[#075985] px-4 py-3 text-white">
-                    <h2 class="text-sm font-extrabold tracking-wide">
-                        {{ $editingId ? 'Edit Staff Member' : 'Create Staff Member' }}
-                    </h2>
-                    <button type="button" wire:click="closeModal" class="text-xs font-bold text-sky-100 hover:text-white">
-                        Close
-                    </button>
-                </div>
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-[#04233d]/60 p-4 backdrop-blur-2xs">
+        <div class="w-full max-w-lg overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+            <div
+                class="flex items-center justify-between bg-gradient-to-r from-[#073B65] to-[#075985] px-4 py-3 text-white">
+                <h2 class="text-sm font-extrabold tracking-wide">
+                    {{ $editingId ? 'Edit Staff Member' : 'Create Staff Member' }}
+                </h2>
+                <button type="button" wire:click="closeModal" class="text-xs font-bold text-sky-100 hover:text-white">
+                    Close
+                </button>
+            </div>
 
-                <form wire:submit="save" class="space-y-3.5 p-4 text-xs">
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div>
-                            <label class="mb-1 block font-bold text-[#073B65]">Full Name *</label>
-                            <input type="text" wire:model="name" placeholder="e.g. Amina Hassan"
-                                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-900 focus:border-[#019ed5] focus:bg-white focus:outline-none">
-                            @error('name') <p class="mt-1 text-[11px] font-semibold text-rose-600">{{ $message }}</p> @enderror
-                        </div>
-
-                        <div>
-                            <label class="mb-1 block font-bold text-[#073B65]">Designation / Job Title</label>
-                            <input type="text" wire:model="job_title" placeholder="e.g. Systems Administrator"
-                                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#019ed5] focus:bg-white focus:outline-none">
-                            @error('job_title') <p class="mt-1 text-[11px] font-semibold text-rose-600">{{ $message }}</p> @enderror
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div>
-                            <label class="mb-1 block font-bold text-[#073B65]">Email Address</label>
-                            <input type="email" wire:model="email" placeholder="name@bma.ac.ke"
-                                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#019ed5] focus:bg-white focus:outline-none">
-                            @error('email') <p class="mt-1 text-[11px] font-semibold text-rose-600">{{ $message }}</p> @enderror
-                        </div>
-
-                        <div>
-                            <label class="mb-1 block font-bold text-[#073B65]">
-                                {{ $editingId ? 'New Password (Optional)' : 'Password *' }}
-                            </label>
-                            <input type="password" wire:model="password" placeholder="{{ $editingId ? 'Leave blank to keep current' : 'Minimum 8 characters' }}"
-                                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#019ed5] focus:bg-white focus:outline-none">
-                            @error('password') <p class="mt-1 text-[11px] font-semibold text-rose-600">{{ $message }}</p> @enderror
-                        </div>
+            <form wire:submit="save" class="space-y-3.5 p-4 text-xs">
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                        <label class="mb-1 block font-bold text-[#073B65]">Full Name *</label>
+                        <input type="text" wire:model="name" placeholder="e.g. Amina Hassan"
+                            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-900 focus:border-[#019ed5] focus:bg-white focus:outline-none">
+                        @error('name') <p class="mt-1 text-[11px] font-semibold text-rose-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
-                        <label class="mb-1 block font-bold text-[#073B65]">Assigned Extensions &amp; Primary Line</label>
-                        <div class="max-h-40 space-y-1.5 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50/60 p-2.5">
-                            @foreach($extensions as $ext)
-                                <div class="flex items-center justify-between gap-2 rounded border border-slate-100 bg-white px-2.5 py-1.5">
-                                    <label class="flex items-center gap-2 font-medium text-slate-800 cursor-pointer">
-                                        <input type="checkbox" value="{{ $ext->id }}" wire:model.live="selectedExtensions"
-                                            class="rounded border-slate-300 text-[#073B65] focus:ring-[#019ed5]">
-                                        <span class="font-mono font-bold text-[#073B65]">{{ $ext->extension_number }}</span>
-                                        @if($ext->department?->code)
-                                            <span class="text-[11px] text-slate-500">({{ $ext->department->code }})</span>
-                                        @endif
-                                        @if($ext->line_label)
-                                            <span class="text-[11px] text-slate-400">· {{ $ext->line_label }}</span>
-                                        @endif
-                                    </label>
+                        <label class="mb-1 block font-bold text-[#073B65]">Designation / Job Title</label>
+                        <input type="text" wire:model="job_title" placeholder="e.g. Systems Administrator"
+                            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#019ed5] focus:bg-white focus:outline-none">
+                        @error('job_title') <p class="mt-1 text-[11px] font-semibold text-rose-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
 
-                                    @if(in_array((string) $ext->id, array_map('strval', $selectedExtensions), true))
-                                        <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#075985] cursor-pointer">
-                                            <input type="checkbox" wire:model="primaryExtensions.{{ $ext->id }}"
-                                                class="rounded border-slate-300 text-[#073B65] focus:ring-[#F4C542]">
-                                            <span>Primary</span>
-                                        </label>
-                                    @endif
-                                </div>
-                            @endforeach
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                        <label class="mb-1 block font-bold text-[#073B65]">Email Address</label>
+                        <input type="email" wire:model="email" placeholder="name@bma.ac.ke"
+                            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#019ed5] focus:bg-white focus:outline-none">
+                        @error('email') <p class="mt-1 text-[11px] font-semibold text-rose-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block font-bold text-[#073B65]">
+                            {{ $editingId ? 'New Password (Optional)' : 'Password *' }}
+                        </label>
+                        <input type="password" wire:model="password"
+                            placeholder="{{ $editingId ? 'Leave blank to keep current' : 'Minimum 8 characters' }}"
+                            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#019ed5] focus:bg-white focus:outline-none">
+                        @error('password') <p class="mt-1 text-[11px] font-semibold text-rose-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                <div>
+                    <label class="mb-1 block font-bold text-[#073B65]">Assigned Extensions &amp; Primary Line</label>
+                    <div
+                        class="max-h-40 space-y-1.5 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50/60 p-2.5">
+                        @foreach($extensions as $ext)
+                        <div
+                            class="flex items-center justify-between gap-2 rounded border border-slate-100 bg-white px-2.5 py-1.5">
+                            <label class="flex items-center gap-2 font-medium text-slate-800 cursor-pointer">
+                                <input type="checkbox" value="{{ $ext->id }}" wire:model.live="selectedExtensions"
+                                    class="rounded border-slate-300 text-[#073B65] focus:ring-[#019ed5]">
+                                <span class="font-mono font-bold text-[#073B65]">{{ $ext->extension_number }}</span>
+                                @if($ext->department?->code)
+                                <span class="text-[11px] text-slate-500">({{ $ext->department->code }})</span>
+                                @endif
+                                @if($ext->line_label)
+                                <span class="text-[11px] text-slate-400">· {{ $ext->line_label }}</span>
+                                @endif
+                            </label>
+
+                            @if(in_array((string) $ext->id, array_map('strval', $selectedExtensions), true))
+                            <label
+                                class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#075985] cursor-pointer">
+                                <input type="checkbox" wire:model="primaryExtensions.{{ $ext->id }}"
+                                    class="rounded border-slate-300 text-[#073B65] focus:ring-[#F4C542]">
+                                <span>Primary</span>
+                            </label>
+                            @endif
                         </div>
+                        @endforeach
                     </div>
+                </div>
 
-                    <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
-                        <button type="button" wire:click="closeModal"
-                            class="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 font-bold text-slate-700 hover:bg-slate-50">
-                            Cancel
-                        </button>
-                        <button type="submit"
-                            class="rounded-lg bg-[#073B65] px-4 py-1.5 font-bold text-white hover:bg-[#075985]">
-                            {{ $editingId ? 'Save Changes' : 'Create Staff' }}
-                        </button>
-                    </div>
-                </form>
-            </div>
+                <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+                    <button type="button" wire:click="closeModal"
+                        class="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 font-bold text-slate-700 hover:bg-slate-50">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="rounded-lg bg-[#073B65] px-4 py-1.5 font-bold text-white hover:bg-[#075985]">
+                        {{ $editingId ? 'Save Changes' : 'Create Staff' }}
+                    </button>
+                </div>
+            </form>
         </div>
+    </div>
     @endif
 </div>

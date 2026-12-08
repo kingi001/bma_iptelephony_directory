@@ -128,7 +128,7 @@ class extends Component
                     <span class="text-xs font-semibold tracking-wide text-sky-50">VoIP Active</span>
                 </div>
 
-                <a href="{{ auth()->check() ? route('extensions') : (Route::has('login') ? route('login') : '#') }}"
+                <a href="{{ auth()->check() ? route('admin.dashboard') : (Route::has('login') ? route('login') : '#') }}"
                     class="group inline-flex items-center gap-2 rounded-lg border border-[#F4C542]/60 bg-[#04233d]/70 px-3.5 py-2 text-xs font-bold text-white transition hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#073B65] focus:outline-none focus:ring-2 focus:ring-[#F4C542]/60">
                     <svg xmlns="http://www.w3.org/2000/svg"
                         class="h-3.5 w-3.5 text-[#F4C542] transition-colors group-hover:text-[#073B65]" fill="none"
