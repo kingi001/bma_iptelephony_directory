@@ -115,7 +115,6 @@ new #[Layout('layouts.app')] class extends Component {
                         </svg>
                         <span>Public Portal</span>
                     </a>
-
                     {{-- Settings Dropdown (Immediately after Public Portal on the same row) --}}
                     <div class="relative shrink-0" x-data="{ open: false }" @click.outside="open = false"
                         @keydown.escape.window="open = false">
